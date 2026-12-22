@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAVI MAKER AI</title>
+<style>
+body{margin:0;background:#101020;color:white;font-family:Arial;text-align:center}
+header{padding:25px;background:#191932}
+h1{color:#a98bff}
+main{padding:20px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.tool{background:#242442;padding:25px 8px;border-radius:15px}
+button{background:#7955e8;color:white;border:0;padding:12px;border-radius:9px}
+input,textarea{width:90%;padding:12px;margin:12px 0;border-radius:8px}
+#result{color:#a98bff;margin:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>RAVI MAKER AI</h1>
+<p>Your AI Creation Studio</p>
+</header>
+<main>
+<h2>अपना AI टूल चुनें</h2>
+<div class="tools">
+<div class="tool">🎬<h3>Photo to Video</h3></div>
+<div class="tool">🎥<h3>Text to Video</h3></div>
+<div class="tool">🎵<h3>AI Song Maker</h3></div>
+<div class="tool">🔊<h3>DJ Music Maker</h3></div>
+</div>
+<h2>अपना आइडिया लिखें</h2>
+<textarea id="prompt" placeholder="यहाँ अपना Prompt लिखें"></textarea>
+<br>
+<button onclick="demo()">Start Creating</button>
+<p id="result"></p>
+</main>
+<script>
+function demo(){
+document.getElementById("result").innerText=
+"Welcome to RAVI MAKER AI! AI engine will be connected soon.";
+}
+</script>
+</body>
+</html>
