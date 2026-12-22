@@ -6,15 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RAVI MAKER AI</title>
 <style>
+*{box-sizing:border-box}
 body{margin:0;background:#101020;color:white;font-family:Arial;text-align:center}
-header{padding:25px;background:#191932}
-h1{color:#a98bff}
+header{padding:25px 10px;background:#191932}
+h1{color:#a98bff;font-size:32px}
 main{padding:20px}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.tool{background:#242442;padding:25px 8px;border-radius:15px}
-button{background:#7955e8;color:white;border:0;padding:12px;border-radius:9px}
-input,textarea{width:90%;padding:12px;margin:12px 0;border-radius:8px}
-#result{color:#a98bff;margin:20px}
+.tool{background:#242442;padding:28px 8px;border-radius:20px;cursor:pointer;font-size:19px;font-weight:bold;min-height:140px}
+.tool:active{background:#393960}
+#work{display:none;background:#242442;padding:20px;border-radius:15px;margin-top:25px}
+input,textarea,select{width:100%;padding:13px;margin:10px 0;border-radius:10px;border:0;font-size:16px}
+button{background:#00c9bd;color:#101020;border:0;padding:14px 22px;border-radius:10px;font-weight:bold;font-size:16px;margin:8px}
+.note{color:#bbb;font-size:14px}
 </style>
 </head>
 <body>
@@ -25,21 +28,33 @@ input,textarea{width:90%;padding:12px;margin:12px 0;border-radius:8px}
 <main>
 <h2>अपना AI टूल चुनें</h2>
 <div class="tools">
-<div class="tool">🎬<h3>Photo to Video</h3></div>
-<div class="tool">🎥<h3>Text to Video</h3></div>
-<div class="tool">🎵<h3>AI Song Maker</h3></div>
-<div class="tool">🔊<h3>DJ Music Maker</h3></div>
+<div class="tool" onclick="openTool('Photo to Video')">🎬<p>Photo to Video</p></div>
+<div class="tool" onclick="openTool('Text to Video')">🎥<p>Text to Video</p></div>
+<div class="tool" onclick="openTool('AI Song Maker')">🎵<p>AI Song Maker</p></div>
+<div class="tool" onclick="openTool('DJ Music Maker')">🔊<p>DJ Music Maker</p></div>
 </div>
-<h2>अपना आइडिया लिखें</h2>
-<textarea id="prompt" placeholder="यहाँ अपना Prompt लिखें"></textarea>
-<br>
-<button onclick="demo()">Start Creating</button>
-<p id="result"></p>
+
+<section id="work">
+<h2 id="toolName"></h2>
+<input type="file" id="photo" accept="image/*" style="display:none">
+<button id="upload" onclick="document.getElementById('photo').click()">अपनी फोटो चुनें</button>
+<textarea id="prompt" rows="4" placeholder="यहाँ अपना Prompt लिखें"></textarea>
+<select id="duration">
+<option>5 सेकंड</option>
+<option>8 सेकंड</option>
+<option>10 सेकंड</option>
+</select>
+<button onclick="alert('AI इंजन अभी जोड़ा नहीं गया है।')">Create Now</button>
+<button onclick="document.getElementById('work').style.display='none'">वापस जाएँ</button>
+<p class="note">AI इंजन जुड़ने के बाद ही असली वीडियो या गाना बनेगा।</p>
+</section>
 </main>
 <script>
-function demo(){
-document.getElementById("result").innerText=
-"Welcome to RAVI MAKER AI! AI engine will be connected soon.";
+function openTool(name){
+document.getElementById('toolName').innerText=name;
+document.getElementById('work').style.display='block';
+document.getElementById('work').scrollIntoView({behavior:'smooth'});
+document.getElementById('upload').style.display=name==='Photo to Video'?'inline-block':'none';
 }
 </script>
 </body>
